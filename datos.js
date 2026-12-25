@@ -5,6 +5,8 @@ const ESTAMPAS = [
   { nombre: "Esperanza Macarena", foto: "img/esperanzaMacarenaSevilla.png", lugar: "Sevilla", info: "Texto de ejemplo." },
   { nombre: "Estampa Gran Poder", foto: "img/granPoderSevilla.png", lugar: "Sevilla", info: "Texto de ejemplo." },
   { nombre: "Estampa Cautivo", foto: "img/cautivoMalaga.png", lugar: "Málaga", info: "Texto de ejemplo." },
+  { nombre: "Estampa Estrella", foto: "img/estrellaSevilla.png", lugar: "Sevilla", info: "Texto de ejemplo." },
+  { nombre: "Estampa Divina Pastora", foto: "img/divinaPastoraMalaga.png", lugar: "Málaga", info: "Texto de ejemplo." },
 ];
 
 // [medida, precio por unidad]
