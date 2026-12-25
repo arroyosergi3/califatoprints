@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estampas de tela</title>
+<title>Califato Prints</title>
+<link rel="icon" href="img/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{--oro:#e3ab46;--oro-claro:#fbefd3;--tinta:#201a0f;--r:28px}
@@ -15,7 +16,8 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 
 /* barra superior y menú */
 .barra{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#ffffffe6;backdrop-filter:blur(10px)}
-.marca{font-weight:800;font-size:1.2rem;text-decoration:none;color:inherit}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;text-decoration:none;color:inherit}
+.marca img{height:40px;width:auto;display:block}
 .burger{width:52px;height:52px;border-radius:50%;background:var(--oro);display:grid;place-content:center;gap:6px;transition:transform .2s}
 .burger:hover{transform:scale(1.08)}
 .burger i{display:block;width:22px;height:2.5px;background:var(--tinta);border-radius:2px;transition:.25s}
@@ -83,7 +85,7 @@ dialog .pill{background:var(--oro);margin-top:16px}
 </head>
 <body>
 <div class="barra">
-  <a class="marca" href="#inicio">Estampas de tela</a>
+  <a class="marca" href="#inicio"><img src="img/logo.png" alt="" onerror="this.remove()">Califato Prints</a>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </div>
 <nav class="menu" id="menu" aria-label="Menú">
@@ -96,8 +98,8 @@ dialog .pill{background:var(--oro);margin-top:16px}
 <main>
   <section class="vista" id="inicio">
     <div class="portada">
-      <h1>Estampas<br>de tela</h1>
-      <p>Diseños para llevar. Toca una estampa para verla en grande.</p>
+      <h1>Califato<br>Prints</h1>
+      <p>Estampas de tela. Toca una estampa para verla en grande.</p>
     </div>
     <div id="filtros"></div>
     <div id="galeria"></div>
