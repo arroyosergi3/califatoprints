@@ -4,74 +4,157 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estampas de tela</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{--tinta:#1d2a5c;--lino:#e4e5e0;--blanco:#fbfbf9;--rosa:#c2386b}
+:root{--oro:#e3ab46;--oro-claro:#fbefd3;--tinta:#201a0f;--r:28px}
 *{box-sizing:border-box;margin:0}
-body{font-family:"Bricolage Grotesque",sans-serif;background:var(--lino);color:var(--tinta);line-height:1.5}
-header,main,section,nav{max-width:1100px;margin:auto;padding:32px 20px}
-h1{font-size:clamp(3rem,12vw,8rem);font-weight:800;line-height:.9}
-header p{margin-top:16px;max-width:45ch;font-size:1.2rem}
-main{display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-/* borde en zigzag, como tela cortada con tijera dentada */
-.muestra{all:unset;cursor:pointer;display:block;background:var(--blanco);padding:14px;
- mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,
- conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x}
-.muestra:focus-visible{outline:3px solid var(--rosa);outline-offset:-8px}
-.foto{aspect-ratio:4/5;background:repeating-linear-gradient(45deg,#1d2a5c22 0 8px,transparent 8px 16px);overflow:hidden}
-.foto img{width:100%;height:100%;object-fit:cover;display:block}
-.pie{display:flex;justify-content:space-between;gap:12px;padding:12px 0 6px;font-weight:800}
-.pie span:last-child{color:var(--rosa)}
-dialog{margin:auto;border:0;padding:20px;width:min(560px,94vw);background:var(--blanco);color:var(--tinta)}
-dialog::backdrop{background:#1d2a5cd9}
-dialog img{width:100%;max-height:60vh;object-fit:contain}
-dialog button{font:inherit;background:var(--tinta);color:#fff;border:0;padding:8px 18px;margin-top:16px;cursor:pointer}
 html{scroll-behavior:smooth}
-nav{display:flex;flex-wrap:wrap;gap:10px;padding-block:0;position:sticky;top:0;background:var(--lino);z-index:1}
-nav a{color:var(--tinta);font-weight:800;padding:12px 8px}
-section,main{scroll-margin-top:60px}
-h2{margin-bottom:12px}
-#filtros{max-width:1100px;margin:auto;padding:8px 20px 0;display:flex;flex-wrap:wrap;gap:8px}
-.filtro{font:inherit;font-weight:800;background:none;color:var(--tinta);border:2px solid var(--tinta);padding:6px 14px;cursor:pointer}
-.filtro:hover,.filtro:focus-visible{background:var(--tinta);color:#fff}
+body{font-family:"Bricolage Grotesque",sans-serif;background:#fff;color:var(--tinta);line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+
+/* barra superior y menú */
+.barra{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#ffffffe6;backdrop-filter:blur(10px)}
+.marca{font-weight:800;font-size:1.2rem;text-decoration:none;color:inherit}
+.burger{width:52px;height:52px;border-radius:50%;background:var(--oro);display:grid;place-content:center;gap:6px;transition:transform .2s}
+.burger:hover{transform:scale(1.08)}
+.burger i{display:block;width:22px;height:2.5px;background:var(--tinta);border-radius:2px;transition:.25s}
+.burger[aria-expanded=true] i:first-child{transform:translateY(4.25px) rotate(45deg)}
+.burger[aria-expanded=true] i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:4;background:var(--oro);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:90px 28px 40px;clip-path:circle(0 at calc(100% - 46px) 40px);transition:clip-path .5s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu.abierto{clip-path:circle(150% at calc(100% - 46px) 40px);visibility:visible}
+.menu a{font-size:clamp(2.2rem,9vw,4.5rem);font-weight:800;line-height:1.1;color:var(--tinta);text-decoration:none;padding:6px 22px;border-radius:999px;width:fit-content;transition:.2s}
+.menu a:hover,.menu a[aria-current]{background:#fff}
+
+/* vistas */
+.vista{display:none;max-width:1100px;margin:auto;padding:12px 20px 80px;animation:entra .5s}
+.vista.activa{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+.portada{position:relative;overflow:hidden;border-radius:40px;background:var(--oro-claro);padding:clamp(40px,9vw,100px) clamp(24px,6vw,70px);margin-bottom:28px}
+.portada::before,.portada::after{content:"";position:absolute;border-radius:50%;background:var(--oro)}
+.portada::before{width:340px;height:340px;right:-90px;top:-100px}
+.portada::after{width:150px;height:150px;right:150px;bottom:-60px;background:#fff}
+.portada>*{position:relative;z-index:1}
+.portada h1{font-size:clamp(3.2rem,12vw,8rem);font-weight:800;line-height:.9;letter-spacing:-.03em}
+.portada p{margin-top:18px;max-width:34ch;font-size:1.2rem}
+h2{font-size:clamp(2.4rem,8vw,4.5rem);font-weight:800;letter-spacing:-.03em;line-height:1;margin:24px 0 8px}
+h2::after{content:"";display:block;width:90px;height:12px;border-radius:99px;background:var(--oro);margin-top:14px}
+.sub{margin-bottom:26px;font-size:1.1rem}
+
+/* botones y filtros */
+.pill,.filtro{background:var(--oro-claro);border-radius:999px;font-weight:700;padding:10px 20px;transition:.2s}
+.filtro:hover,.filtro.on{background:var(--oro)}
+#filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+
+/* galería */
+#galeria{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.muestra{all:unset;cursor:pointer;display:block;border-radius:var(--r);background:var(--oro-claro);padding:12px;transition:transform .25s,box-shadow .25s}
+.muestra:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 30px #e3ab4640}
+.muestra:focus-visible{outline:3px solid var(--tinta)}
 .muestra[hidden]{display:none}
-.tabla{overflow-x:auto;background:var(--blanco)}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--lino)}
+.foto{aspect-ratio:4/5;border-radius:calc(var(--r) - 10px);overflow:hidden;background:repeating-linear-gradient(45deg,#e3ab4655 0 10px,#fff 10px 20px)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.pie{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 6px 4px;font-weight:800}
+.pie span:last-child{background:var(--oro);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700}
+
+/* tablas */
+.tabla{border-radius:var(--r);overflow:hidden;background:var(--oro-claro);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:1.1rem}
+th{background:var(--oro);text-align:left;padding:16px 22px}
+td{padding:16px 22px;border-top:2px solid #fff}
+td:last-child{font-weight:800}
+#l-info{list-style:none;padding:0;display:grid;gap:12px}
+#l-info li{background:var(--oro-claro);border-radius:var(--r);padding:20px 24px}
+
+dialog{margin:auto;border:0;padding:14px;width:min(560px,94vw);border-radius:36px;background:#fff;color:var(--tinta)}
+dialog::backdrop{background:#201a0fcc;backdrop-filter:blur(4px)}
+dialog img{width:100%;max-height:58vh;object-fit:cover;border-radius:24px}
+dialog div{padding:14px 10px 6px}
+dialog p{margin-top:6px}
+dialog .pill{background:var(--oro);margin-top:16px}
 </style>
 </head>
 <body>
-<header>
-  <h1>Estampas de tela</h1>
-  <p>Trabajos, medidas, lotes y precios. Toca una estampa para verla en grande.</p>
-</header>
-<nav>
-  <a href="#galeria">Trabajos</a>
-  <a href="#medidas">Precios por medida</a>
-  <a href="#lotes">Precios por lotes</a>
+<div class="barra">
+  <a class="marca" href="#inicio">Estampas de tela</a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</div>
+<nav class="menu" id="menu" aria-label="Menú">
+  <a href="#inicio">Estampas</a>
+  <a href="#medidas">Medidas</a>
+  <a href="#lotes">Lotes</a>
   <a href="#info">Información</a>
 </nav>
-<div id="filtros"></div>
-<main id="galeria"></main>
-<section id="medidas"><h2>Precios por medida</h2><div class="tabla"><table id="t-medidas"></table></div></section>
-<section id="lotes"><h2>Precios por lotes</h2><div class="tabla"><table id="t-lotes"></table></div></section>
-<section id="info"><h2>Información</h2><ul id="l-info"></ul></section>
+
+<main>
+  <section class="vista" id="inicio">
+    <div class="portada">
+      <h1>Estampas<br>de tela</h1>
+      <p>Diseños para llevar. Toca una estampa para verla en grande.</p>
+    </div>
+    <div id="filtros"></div>
+    <div id="galeria"></div>
+  </section>
+  <section class="vista" id="medidas">
+    <h2>Medidas</h2>
+    <p class="sub">Cada estampa se puede hacer en la medida que prefieras.</p>
+    <div class="tabla"><table id="t-medidas"></table></div>
+  </section>
+  <section class="vista" id="lotes">
+    <h2>Lotes</h2>
+    <p class="sub">Cuantas más unidades, mejor precio.</p>
+    <div class="tabla"><table id="t-lotes"></table></div>
+  </section>
+  <section class="vista" id="info">
+    <h2>Información</h2>
+    
+    <ul id="l-info"></ul>
+  </section>
+</main>
+
 <dialog id="detalle">
   <img id="d-foto" alt="">
-  <h2 id="d-nombre"></h2>
-  <p id="d-info"></p>
-  <p id="d-datos"></p>
-  <form method="dialog"><button>Cerrar</button></form>
+  <div>
+    <h3 id="d-nombre"></h3>
+    <p id="d-info"></p>
+    <p id="d-datos"></p>
+    <form method="dialog"><button class="pill">Cerrar</button></form>
+  </div>
 </dialog>
+
 <script src="datos.js"></script>
 <script>
 const $ = id => document.getElementById(id);
+
+// menú y vistas
+const menu = $("menu"), burger = $("burger");
+function menuAbierto(abrir) {
+  menu.classList.toggle("abierto", abrir);
+  burger.setAttribute("aria-expanded", abrir);
+  burger.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+}
+burger.onclick = () => menuAbierto(!menu.classList.contains("abierto"));
+addEventListener("keydown", e => e.key === "Escape" && menuAbierto(false));
+function ir() {
+  let v = location.hash.slice(1);
+  if (!$(v)) v = "inicio";
+  document.querySelectorAll(".vista").forEach(s => s.classList.toggle("activa", s.id === v));
+  menu.querySelectorAll("a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + v));
+  menuAbierto(false);
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", ir);
+
+// galería y filtros
 const lugares = ["Todas", ...new Set(ESTAMPAS.map(e => e.lugar))];
-lugares.forEach(l => {
+lugares.forEach((l, i) => {
   const f = document.createElement("button");
-  f.className = "filtro";
+  f.className = "filtro" + (i ? "" : " on");
   f.textContent = l;
-  f.onclick = () => document.querySelectorAll(".muestra").forEach(m => m.hidden = l !== "Todas" && m.dataset.lugar !== l);
+  f.onclick = () => {
+    document.querySelectorAll(".filtro").forEach(x => x.classList.toggle("on", x === f));
+    document.querySelectorAll(".muestra").forEach(m => m.hidden = l !== "Todas" && m.dataset.lugar !== l);
+  };
   $("filtros").append(f);
 });
 ESTAMPAS.forEach(e => {
@@ -91,6 +174,8 @@ ESTAMPAS.forEach(e => {
   };
   $("galeria").append(b);
 });
+
+// tablas e información
 function tabla(id, cabecera, filas) {
   const fila = (celdas, t) => "<tr>" + celdas.map(c => `<${t}>${c}</${t}>`).join("") + "</tr>";
   $(id).innerHTML = fila(cabecera, "th") + filas.map(f => fila(f, "td")).join("");
@@ -98,6 +183,7 @@ function tabla(id, cabecera, filas) {
 tabla("t-medidas", ["Medida", "Precio por unidad"], PRECIOS_MEDIDA);
 tabla("t-lotes", ["Medida", "Cantidad", "Precio del lote"], PRECIOS_LOTE);
 INFORMACION.forEach(t => $("l-info").append(Object.assign(document.createElement("li"), { textContent: t })));
+ir();
 </script>
 </body>
 </html>
