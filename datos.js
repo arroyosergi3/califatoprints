@@ -29,7 +29,7 @@ const INFORMACION = [
 
 // Croquis de tamaños DIN (aparecen en el apartado Medidas)
 const CROQUIS = [
-  { foto: "img/croquis1.jpg", titulo: "A4", medida: "21 × 29,7 cm" },
-  { foto: "img/croquis2.jpg", titulo: "A5", medida: "14,8 × 21 cm" },
-  { foto: "img/croquis3.jpg", titulo: "A6", medida: "10,5 × 14,8 cm" },
+  { foto: "img/croquis1.jpeg", titulo: "A4", medida: "21 × 29,7 cm" },
+  { foto: "img/croquis2.jpeg", titulo: "A5", medida: "14,8 × 21 cm" },
+  { foto: "img/croquis3.jpeg", titulo: "A6", medida: "10,5 × 14,8 cm" },
 ];
