@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estampas de tela</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#1d2a5c;--lino:#e4e5e0;--blanco:#fbfbf9;--rosa:#c2386b}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Bricolage Grotesque",sans-serif;background:var(--lino);color:var(--tinta);line-height:1.5}
+header,main,section,nav{max-width:1100px;margin:auto;padding:32px 20px}
+h1{font-size:clamp(3rem,12vw,8rem);font-weight:800;line-height:.9}
+header p{margin-top:16px;max-width:45ch;font-size:1.2rem}
+main{display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+/* borde en zigzag, como tela cortada con tijera dentada */
+.muestra{all:unset;cursor:pointer;display:block;background:var(--blanco);padding:14px;
+ mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,
+ conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x}
+.muestra:focus-visible{outline:3px solid var(--rosa);outline-offset:-8px}
+.foto{aspect-ratio:4/5;background:repeating-linear-gradient(45deg,#1d2a5c22 0 8px,transparent 8px 16px);overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.pie{display:flex;justify-content:space-between;gap:12px;padding:12px 0 6px;font-weight:800}
+.pie span:last-child{color:var(--rosa)}
+dialog{margin:auto;border:0;padding:20px;width:min(560px,94vw);background:var(--blanco);color:var(--tinta)}
+dialog::backdrop{background:#1d2a5cd9}
+dialog img{width:100%;max-height:60vh;object-fit:contain}
+dialog button{font:inherit;background:var(--tinta);color:#fff;border:0;padding:8px 18px;margin-top:16px;cursor:pointer}
+html{scroll-behavior:smooth}
+nav{display:flex;flex-wrap:wrap;gap:10px;padding-block:0;position:sticky;top:0;background:var(--lino);z-index:1}
+nav a{color:var(--tinta);font-weight:800;padding:12px 8px}
+section,main{scroll-margin-top:60px}
+h2{margin-bottom:12px}
+#filtros{max-width:1100px;margin:auto;padding:8px 20px 0;display:flex;flex-wrap:wrap;gap:8px}
+.filtro{font:inherit;font-weight:800;background:none;color:var(--tinta);border:2px solid var(--tinta);padding:6px 14px;cursor:pointer}
+.filtro:hover,.filtro:focus-visible{background:var(--tinta);color:#fff}
+.muestra[hidden]{display:none}
+.tabla{overflow-x:auto;background:var(--blanco)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--lino)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Estampas de tela</h1>
+  <p>Trabajos, medidas, lotes y precios. Toca una estampa para verla en grande.</p>
+</header>
+<nav>
+  <a href="#galeria">Trabajos</a>
+  <a href="#medidas">Precios por medida</a>
+  <a href="#lotes">Precios por lotes</a>
+  <a href="#info">Información</a>
+</nav>
+<div id="filtros"></div>
+<main id="galeria"></main>
+<section id="medidas"><h2>Precios por medida</h2><div class="tabla"><table id="t-medidas"></table></div></section>
+<section id="lotes"><h2>Precios por lotes</h2><div class="tabla"><table id="t-lotes"></table></div></section>
+<section id="info"><h2>Información</h2><ul id="l-info"></ul></section>
+<dialog id="detalle">
+  <img id="d-foto" alt="">
+  <h2 id="d-nombre"></h2>
+  <p id="d-info"></p>
+  <p id="d-datos"></p>
+  <form method="dialog"><button>Cerrar</button></form>
+</dialog>
+<script src="datos.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const lugares = ["Todas", ...new Set(ESTAMPAS.map(e => e.lugar))];
+lugares.forEach(l => {
+  const f = document.createElement("button");
+  f.className = "filtro";
+  f.textContent = l;
+  f.onclick = () => document.querySelectorAll(".muestra").forEach(m => m.hidden = l !== "Todas" && m.dataset.lugar !== l);
+  $("filtros").append(f);
+});
+ESTAMPAS.forEach(e => {
+  const b = document.createElement("button");
+  b.className = "muestra";
+  b.dataset.lugar = e.lugar;
+  b.innerHTML = `<div class="foto"><img src="${e.foto}" alt="${e.nombre}" loading="lazy" onerror="this.remove()"></div>
+    <div class="pie"><span>${e.nombre}</span><span>${e.lugar}</span></div>`;
+  b.onclick = () => {
+    $("d-foto").src = e.foto;
+    $("d-foto").alt = e.nombre;
+    $("d-foto").hidden = !b.querySelector("img");
+    $("d-nombre").textContent = e.nombre;
+    $("d-info").textContent = e.info;
+    $("d-datos").textContent = `Lugar: ${e.lugar}`;
+    $("detalle").showModal();
+  };
+  $("galeria").append(b);
+});
+function tabla(id, cabecera, filas) {
+  const fila = (celdas, t) => "<tr>" + celdas.map(c => `<${t}>${c}</${t}>`).join("") + "</tr>";
+  $(id).innerHTML = fila(cabecera, "th") + filas.map(f => fila(f, "td")).join("");
+}
+tabla("t-medidas", ["Medida", "Precio por unidad"], PRECIOS_MEDIDA);
+tabla("t-lotes", ["Medida", "Cantidad", "Precio del lote"], PRECIOS_LOTE);
+INFORMACION.forEach(t => $("l-info").append(Object.assign(document.createElement("li"), { textContent: t })));
+</script>
+</body>
+</html>
