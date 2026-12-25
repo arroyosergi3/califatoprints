@@ -58,17 +58,11 @@ h2::after{content:"";display:block;width:90px;height:12px;border-radius:99px;bac
 .pie span:last-child{background:var(--oro);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700}
 
 /* croquis de medidas */
-#dudas{margin-bottom:28px}
+#dudas{margin-bottom:28px;font-weight:700}
 #dudas:not(:has(#croquis > *)){display:none}
-#dudas summary{display:inline-block;list-style:none;cursor:pointer;background:var(--oro)}
-#dudas summary::-webkit-details-marker{display:none}
-#dudas summary::after{content:" +"}
-#dudas[open] summary::after{content:" −"}
-#croquis{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:16px}
-.croquis{all:unset;cursor:pointer;display:block;background:var(--oro-claro);border-radius:var(--r);padding:12px;transition:transform .25s}
-.croquis:hover{transform:translateY(-4px)}
-.croquis:focus-visible{outline:3px solid var(--tinta)}
-.croquis img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:calc(var(--r) - 10px);display:block}
+#croquis{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#croquis .pill{background:var(--oro)}
+#croquis .pill:hover{transform:scale(1.07)}
 
 /* tablas */
 .tabla{border-radius:var(--r);overflow:hidden;background:var(--oro-claro);overflow-x:auto}
@@ -111,10 +105,10 @@ dialog .pill{background:var(--oro);margin-top:16px}
   <section class="vista" id="medidas">
     <h2>Medidas</h2>
     <p class="sub">Cada estampa se puede hacer en la medida que prefieras.</p>
-    <details id="dudas">
-      <summary class="pill">¿Dudas con los tamaños? Ver croquis</summary>
+    <div id="dudas">
+      <p>¿Dudas con los tamaños? Toca el tuyo para ver cuánto mide.</p>
       <div id="croquis"></div>
-    </details>
+    </div>
     <div class="tabla"><table id="t-medidas"></table></div>
   </section>
   <section class="vista" id="lotes">
@@ -195,11 +189,11 @@ ESTAMPAS.forEach(e => {
 // croquis de medidas (opcional)
 (typeof CROQUIS !== "undefined" ? CROQUIS : []).forEach(c => {
   const b = document.createElement("button");
-  b.className = "croquis";
-  b.innerHTML = `<img src="${c.foto}" alt="${c.titulo || "Croquis de medidas"}" loading="lazy">`;
+  b.className = "pill";
+  b.textContent = c.titulo;
   b.onclick = () => {
     $("d-foto").src = c.foto;
-    $("d-foto").alt = c.titulo || "Croquis de medidas";
+    $("d-foto").alt = "Croquis " + c.titulo;
     $("d-foto").hidden = false;
     $("d-nombre").textContent = "";
     $("d-info").textContent = "";
