@@ -46,6 +46,9 @@ h2::after{content:"";display:block;width:90px;height:12px;border-radius:99px;bac
 /* botones y filtros */
 .pill,.filtro{background:var(--oro-claro);border-radius:999px;font-weight:700;padding:10px 20px;transition:.2s}
 .filtro:hover,.filtro.on{background:var(--oro)}
+#buscar{display:block;width:100%;max-width:460px;font:inherit;padding:14px 22px;margin-bottom:14px;border:2px solid var(--oro-claro);border-radius:999px;background:var(--oro-claro);color:var(--tinta);transition:.2s}
+#buscar:focus{outline:none;border-color:var(--oro);background:#fff}
+#vacio{font-weight:700;padding:20px 6px}
 #filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
 
 /* galería */
@@ -101,8 +104,10 @@ dialog .pill{background:var(--oro);margin-top:16px}
       <h1>Califato<br>Prints</h1>
       <p>Estampas de tela. Toca una estampa para verla en grande.</p>
     </div>
+    <input id="buscar" type="search" placeholder="Buscar estampa..." aria-label="Buscar estampa" autocomplete="off">
     <div id="filtros"></div>
     <div id="galeria"></div>
+    <p id="vacio" hidden>No hemos encontrado ninguna estampa con esa búsqueda.</p>
   </section>
   <section class="vista" id="medidas">
     <h2>Medidas</h2>
@@ -159,14 +164,29 @@ function ir() {
 addEventListener("hashchange", ir);
 
 // galería y filtros
+// buscador + filtro por lugar
+let lugarActual = "Todas";
+const limpio = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function filtrar() {
+  const q = limpio($("buscar").value.trim());
+  let visibles = 0;
+  document.querySelectorAll(".muestra").forEach(m => {
+    const ok = (lugarActual === "Todas" || m.dataset.lugar === lugarActual) && limpio(m.dataset.texto).includes(q);
+    m.hidden = !ok;
+    visibles += ok;
+  });
+  $("vacio").hidden = visibles > 0;
+}
+$("buscar").oninput = filtrar;
 const lugares = ["Todas", ...new Set(ESTAMPAS.map(e => e.lugar))];
 lugares.forEach((l, i) => {
   const f = document.createElement("button");
   f.className = "filtro" + (i ? "" : " on");
   f.textContent = l;
   f.onclick = () => {
+    lugarActual = l;
     document.querySelectorAll(".filtro").forEach(x => x.classList.toggle("on", x === f));
-    document.querySelectorAll(".muestra").forEach(m => m.hidden = l !== "Todas" && m.dataset.lugar !== l);
+    filtrar();
   };
   $("filtros").append(f);
 });
@@ -174,6 +194,7 @@ ESTAMPAS.forEach(e => {
   const b = document.createElement("button");
   b.className = "muestra";
   b.dataset.lugar = e.lugar;
+  b.dataset.texto = [e.nombre, e.lugar, e.info].join(" ");
   b.innerHTML = `<div class="foto"><img src="${e.foto}" alt="${e.nombre}" loading="lazy" onerror="this.remove()"></div>
     <div class="pie"><span>${e.nombre}</span><span>${e.lugar}</span></div>`;
   b.onclick = () => {
