@@ -7,6 +7,7 @@ const ESTAMPAS = [
   { nombre: "Estampa Cautivo", foto: "img/cautivoMalaga.png", lugar: "Málaga", info: "Texto de ejemplo." },
   { nombre: "Estampa Estrella", foto: "img/estrellaSevilla.png", lugar: "Sevilla", info: "Texto de ejemplo." },
   { nombre: "Estampa Divina Pastora", foto: "img/divinaPastoraMalaga.png", lugar: "Málaga", info: "Texto de ejemplo." },
+  { nombre: "Estampa Sentencia", foto: "img/sentenciaSevilla.png", lugar: "Sevilla", info: "Texto de ejemplo." },
 ];
 
 // [medida, precio por unidad]
