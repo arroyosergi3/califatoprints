@@ -8,7 +8,7 @@ const ESTAMPAS = [
   { nombre: "Estampa Estrella", foto: "img/estrellaSevilla.png", lugar: "Sevilla", info: "Texto de ejemplo." },
   { nombre: "Estampa Divina Pastora", foto: "img/divinaPastoraMalaga.png", lugar: "Málaga", info: "Texto de ejemplo." },
   { nombre: "Estampa Sentencia", foto: "img/sentenciaSevilla.png", lugar: "Sevilla", info: "Texto de ejemplo." },
-  { nombre: "Estampa Tres Caídas", foto: "img/tresCaidasSevilla.jpeg", lugar: "Sevilla", info: "Texto de ejemplo." },
+  { nombre: "Estampa Tres Caídas", foto: "img/tresCaidasSevilla.JPEG", lugar: "Sevilla", info: "Texto de ejemplo." },
   { nombre: "Estampa Virgen Araceli", foto: "img/araceliLucena.jpeg", lugar: "Lucena", info: "Texto de ejemplo." },
   { nombre: "Estampa Rocío Pastora", foto: "img/rocioPastoraAlmonte.jpeg", lugar: "Almonte", info: "Texto de ejemplo." },
 ];
