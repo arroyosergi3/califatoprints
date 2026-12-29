@@ -2,15 +2,15 @@
 // lugar: ciudad o sitio de la estampa. Los precios van más abajo, son comunes a todas.
 // foto: guárdala en la carpeta img y pon aquí su nombre exacto
 const ESTAMPAS = [
-  { nombre: "Estampa Virgen Araceli", foto: "img/araceliLucena.jpeg", lugar: "Lucena", info: "Patrona de Lucena y del campo andaluz." },
-  { nombre: "Estampa Sentencia", foto: "img/sentenciaSevilla.png", lugar: "Sevilla", info: "Texto de ejemplo." },
-  { nombre: "Esperanza Macarena", foto: "img/esperanzaMacarenaSevilla.png", lugar: "Sevilla", info: "Hermandad de la Sentencia y Macarena." },
-  { nombre: "Estampa Gran Poder", foto: "img/granPoderSevilla.png", lugar: "Sevilla", info: "Hermandad del Gran Poder y Mayor Dolor y Traspaso." },
-  { nombre: "Estampa Cautivo", foto: "img/cautivoMalaga.png", lugar: "Málaga", info: "Hermandad del Cautivo y Trinidad." },
-  { nombre: "Estampa Estrella", foto: "img/estrellaSevilla.png", lugar: "Sevilla", info: "Hermandad de las Penas y la Estrella de Triana." },
-  { nombre: "Estampa Divina Pastora", foto: "img/divinaPastoraMalaga.png", lugar: "Málaga", info: "Hermandad de la Divina Pastora de Capuchinos." },
-  { nombre: "Estampa Tres Caídas", foto: "img/tresCaidasSevilla.JPEG", lugar: "Sevilla", info: "Hermandad de Tres Caidas y Esperanza de Triana." },
-  { nombre: "Estampa Rocío Pastora", foto: "img/rocioPastoraAlmonte.jpeg", lugar: "Almonte", info: "Patrona de Almonte." },
+  { nombre: "Estampa Virgen Araceli", foto: "img/araceliLucena.jpeg", tag: "Lucena", info: "Patrona de Lucena y del campo andaluz." },
+  { nombre: "Estampa Sentencia", foto: "img/sentenciaSevilla.png", tag: "Sevilla", info: "Texto de ejemplo." },
+  { nombre: "Esperanza Macarena", foto: "img/esperanzaMacarenaSevilla.png", tag: "Sevilla", info: "Hermandad de la Sentencia y Macarena." },
+  { nombre: "Estampa Gran Poder", foto: "img/granPoderSevilla.png", tag: "Sevilla", info: "Hermandad del Gran Poder y Mayor Dolor y Traspaso." },
+  { nombre: "Estampa Cautivo", foto: "img/cautivoMalaga.png", tag: "Málaga", info: "Hermandad del Cautivo y Trinidad." },
+  { nombre: "Estampa Estrella", foto: "img/estrellaSevilla.png", tag: "Sevilla", info: "Hermandad de las Penas y la Estrella de Triana." },
+  { nombre: "Estampa Divina Pastora", foto: "img/divinaPastoraMalaga.png", tag: "Málaga", info: "Hermandad de la Divina Pastora de Capuchinos." },
+  { nombre: "Estampa Tres Caídas", foto: "img/tresCaidasSevilla.JPEG", tag: "Sevilla", info: "Hermandad de Tres Caidas y Esperanza de Triana." },
+  { nombre: "Estampa Rocío Pastora", foto: "img/rocioPastoraAlmonte.jpeg", tag: "Almonte", info: "Patrona de Almonte." },
 ];
 
 // [medida, precio por unidad]
