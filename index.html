@@ -14,6 +14,9 @@ body{font-family:"Bricolage Grotesque",sans-serif;background:#fff;color:var(--ti
 button{font:inherit;cursor:pointer;border:0;color:inherit}
 :focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
 
+.escribenos{position:fixed;z-index:3;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;background:var(--oro);color:var(--tinta);font-weight:800;text-decoration:none;padding:14px 22px;border-radius:999px;box-shadow:0 10px 24px #201a0f33;transition:transform .2s}
+.escribenos:hover{transform:scale(1.06)}
+
 /* barra superior y menú */
 .barra{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#ffffffe6;backdrop-filter:blur(10px)}
 .marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;text-decoration:none;color:inherit}
@@ -29,7 +32,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 .menu a:hover,.menu a[aria-current]{background:#fff}
 
 /* vistas */
-.vista{display:none;max-width:1100px;margin:auto;padding:12px 20px 80px;animation:entra .5s}
+.vista{display:none;max-width:1100px;margin:auto;padding:12px 20px 110px;animation:entra .5s}
 .vista.activa{display:block}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}}
 .portada{position:relative;overflow:hidden;border-radius:40px;background:var(--oro-claro);padding:clamp(40px,9vw,100px) clamp(24px,6vw,70px);margin-bottom:28px}
@@ -130,6 +133,11 @@ dialog .pill{background:var(--oro);margin-top:16px}
   </section>
 </main>
 
+<a class="escribenos" href="https://ig.me/m/califatoprints" target="_blank" rel="noopener">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>
+  Escríbenos
+</a>
+
 <dialog id="detalle">
   <img id="d-foto" alt="">
   <div>
@@ -164,27 +172,29 @@ function ir() {
 addEventListener("hashchange", ir);
 
 // galería y filtros
-// buscador + filtro por lugar
-let lugarActual = "Todas";
+// buscador + filtro por tag
+// (si algún dato antiguo aún dice "lugar", se acepta igualmente)
+ESTAMPAS.forEach(e => e.tag ??= e.lugar ?? "");
+let tagActual = "Todas";
 const limpio = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 function filtrar() {
   const q = limpio($("buscar").value.trim());
   let visibles = 0;
   document.querySelectorAll(".muestra").forEach(m => {
-    const ok = (lugarActual === "Todas" || m.dataset.lugar === lugarActual) && limpio(m.dataset.texto).includes(q);
+    const ok = (tagActual === "Todas" || m.dataset.tag === tagActual) && limpio(m.dataset.texto).includes(q);
     m.hidden = !ok;
     visibles += ok;
   });
   $("vacio").hidden = visibles > 0;
 }
 $("buscar").oninput = filtrar;
-const lugares = ["Todas", ...new Set(ESTAMPAS.map(e => e.lugar))];
-lugares.forEach((l, i) => {
+const tags = ["Todas", ...new Set(ESTAMPAS.map(e => e.tag).filter(Boolean))];
+tags.forEach((l, i) => {
   const f = document.createElement("button");
   f.className = "filtro" + (i ? "" : " on");
   f.textContent = l;
   f.onclick = () => {
-    lugarActual = l;
+    tagActual = l;
     document.querySelectorAll(".filtro").forEach(x => x.classList.toggle("on", x === f));
     filtrar();
   };
@@ -193,17 +203,17 @@ lugares.forEach((l, i) => {
 ESTAMPAS.forEach(e => {
   const b = document.createElement("button");
   b.className = "muestra";
-  b.dataset.lugar = e.lugar;
-  b.dataset.texto = [e.nombre, e.lugar, e.info].join(" ");
+  b.dataset.tag = e.tag;
+  b.dataset.texto = [e.nombre, e.tag, e.info].join(" ");
   b.innerHTML = `<div class="foto"><img src="${e.foto}" alt="${e.nombre}" loading="lazy" onerror="this.remove()"></div>
-    <div class="pie"><span>${e.nombre}</span><span>${e.lugar}</span></div>`;
+    <div class="pie"><span>${e.nombre}</span><span>${e.tag}</span></div>`;
   b.onclick = () => {
     $("d-foto").src = e.foto;
     $("d-foto").alt = e.nombre;
     $("d-foto").hidden = !b.querySelector("img");
     $("d-nombre").textContent = e.nombre;
     $("d-info").textContent = e.info;
-    $("d-datos").textContent = `Lugar: ${e.lugar}`;
+    $("d-datos").textContent = e.tag;
     $("detalle").showModal();
   };
   $("galeria").append(b);
